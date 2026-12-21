@@ -327,6 +327,12 @@ function checkOpenAIDirectory(where, pkg, manifest) {
       if (auth?.authorizationServerBase !== 'https://www.stride.page') fail(mcpWhere, 'auth.authorizationServerBase must be https://www.stride.page');
       if (JSON.stringify(auth?.defaultScopes) !== '["stride"]') fail(mcpWhere, 'auth.defaultScopes must be ["stride"]');
       if (auth?.oidcEnabled !== false) fail(mcpWhere, 'auth.oidcEnabled must be false');
+      // Declared as well (the directory accepts them), so an upload changes nothing in the live connection.
+      if (auth?.registrationUrl !== 'https://www.stride.page/api/oauth/register') fail(mcpWhere, 'auth.registrationUrl must be Stride\'s registration endpoint');
+      if (auth?.revocationUrl !== 'https://www.stride.page/api/oauth/revoke') fail(mcpWhere, 'auth.revocationUrl must be Stride\'s revocation endpoint');
+      if (JSON.stringify(auth?.scopesSupported) !== '["stride"]') fail(mcpWhere, 'auth.scopesSupported must be ["stride"]');
+      if (JSON.stringify(auth?.tokenEndpointAuthMethodsSupported) !== '["none"]') fail(mcpWhere, 'auth.tokenEndpointAuthMethodsSupported must be ["none"]');
+      if (auth?.authorizationResponseIssParameterSupported !== true) fail(mcpWhere, 'auth.authorizationResponseIssParameterSupported must be true');
     }
   }
   // Codex exposes them as `stride:next` and `stride:done` (plugin name : skill name).

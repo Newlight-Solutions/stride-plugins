@@ -10,6 +10,8 @@
             "type": "oauth",
             "authorizationUrl": "https://www.stride.page/api/oauth/authorize",
             "tokenUrl": "https://www.stride.page/api/oauth/token",
+            "registrationUrl": "https://www.stride.page/api/oauth/register",
+            "revocationUrl": "https://www.stride.page/api/oauth/revoke",
             "authorizationServerBase": "https://www.stride.page",
             "resource": "https://www.stride.page/api/mcp/stride",
             "baseScopes": [],
@@ -17,6 +19,13 @@
               "stride"
             ],
             "oidcEnabled": false,
+            "scopesSupported": [
+              "stride"
+            ],
+            "tokenEndpointAuthMethodsSupported": [
+              "none"
+            ],
+            "authorizationResponseIssParameterSupported": true,
             "client": {
               "mode": "cimd"
             }
