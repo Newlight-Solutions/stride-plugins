@@ -192,7 +192,7 @@ function packageReadme(agent) {
       [MCP.serverName]: {
         type: 'streamable-http',
         url: MCP.url,
-        extensions: { 'com.openai': { auth: { type: 'oauth', client: { mode: 'cimd' } } } },
+        extensions: { 'com.openai': { auth: { type: 'oauth', authorizationUrl: MCP.authorizationUrl, tokenUrl: MCP.tokenUrl, client: { mode: 'cimd' } } } },
       },
     },
   }));

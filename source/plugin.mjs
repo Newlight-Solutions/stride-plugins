@@ -25,6 +25,10 @@ export const PLUGIN = {
 export const MCP = {
   serverName: 'stride',
   url: 'https://www.stride.page/api/mcp/stride',
+  // Stride's OAuth endpoints, as its discovery document names them. OpenAI's
+  // directory wants both written into the package as well.
+  authorizationUrl: 'https://www.stride.page/api/oauth/authorize',
+  tokenUrl: 'https://www.stride.page/api/oauth/token',
 };
 
 /**

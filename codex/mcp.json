@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://www.stride.page/api/oauth/authorize",
+            "tokenUrl": "https://www.stride.page/api/oauth/token",
             "client": {
               "mode": "cimd"
             }

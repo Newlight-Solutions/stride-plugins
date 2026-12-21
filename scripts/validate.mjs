@@ -317,6 +317,10 @@ function checkOpenAIDirectory(where, pkg, manifest) {
       if (!auth || auth.type !== 'oauth' || !['cimd', 'dcr'].includes(auth.client?.mode) || auth.client?.clientId) {
         fail(mcpWhere, 'declare OAuth with a cimd (or dcr) client and no client id');
       }
+      // OpenAI's submission rule: both endpoints are written out, on HTTPS, even with discovery published.
+      for (const key of ['authorizationUrl', 'tokenUrl']) {
+        if (typeof auth?.[key] !== 'string' || !auth[key].startsWith('https://www.stride.page/')) fail(mcpWhere, `auth.${key} must be Stride's HTTPS endpoint`);
+      }
     }
   }
   // Codex exposes them as `stride:next` and `stride:done` (plugin name : skill name).
