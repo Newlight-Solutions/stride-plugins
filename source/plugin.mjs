@@ -29,6 +29,11 @@ export const MCP = {
   // directory wants both written into the package as well.
   authorizationUrl: 'https://www.stride.page/api/oauth/authorize',
   tokenUrl: 'https://www.stride.page/api/oauth/token',
+  // Written out too, because OpenAI's directory replaces what it discovered
+  // with what the package declares: leaving these out drops them from the
+  // live connection (the scope, the resource and the server it trusts).
+  authorizationServerBase: 'https://www.stride.page',
+  scopes: ['stride'],
 };
 
 /**

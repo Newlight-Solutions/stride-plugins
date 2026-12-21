@@ -10,6 +10,13 @@
             "type": "oauth",
             "authorizationUrl": "https://www.stride.page/api/oauth/authorize",
             "tokenUrl": "https://www.stride.page/api/oauth/token",
+            "authorizationServerBase": "https://www.stride.page",
+            "resource": "https://www.stride.page/api/mcp/stride",
+            "baseScopes": [],
+            "defaultScopes": [
+              "stride"
+            ],
+            "oidcEnabled": false,
             "client": {
               "mode": "cimd"
             }

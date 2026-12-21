@@ -321,6 +321,12 @@ function checkOpenAIDirectory(where, pkg, manifest) {
       for (const key of ['authorizationUrl', 'tokenUrl']) {
         if (typeof auth?.[key] !== 'string' || !auth[key].startsWith('https://www.stride.page/')) fail(mcpWhere, `auth.${key} must be Stride's HTTPS endpoint`);
       }
+      // The directory replaces its discovered settings with the declared ones, so the
+      // resource, the scope and the authorization server are declared, never left to discovery.
+      if (auth?.resource !== MCP_URL) fail(mcpWhere, `auth.resource must be ${MCP_URL}`);
+      if (auth?.authorizationServerBase !== 'https://www.stride.page') fail(mcpWhere, 'auth.authorizationServerBase must be https://www.stride.page');
+      if (JSON.stringify(auth?.defaultScopes) !== '["stride"]') fail(mcpWhere, 'auth.defaultScopes must be ["stride"]');
+      if (auth?.oidcEnabled !== false) fail(mcpWhere, 'auth.oidcEnabled must be false');
     }
   }
   // Codex exposes them as `stride:next` and `stride:done` (plugin name : skill name).
