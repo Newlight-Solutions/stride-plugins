@@ -45,6 +45,7 @@ function skillBody(skill, agent) {
     .replaceAll('{{ARGUMENT_LINE}}', argumentLine)
     .replaceAll('{{NEXT}}', `\`${AGENTS[agent].invoke.next}\``)
     .replaceAll('{{DONE}}', `\`${AGENTS[agent].invoke.done}\``)
+    .replaceAll('{{DONE_PLAIN}}', AGENTS[agent].invoke.done)
     .replaceAll('{{SIGN_IN}}', AGENTS[agent].signIn);
 }
 

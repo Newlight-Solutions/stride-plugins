@@ -15,13 +15,24 @@ If the user named a story key in their message, that is the story.
 1. **Find the story**: the ticket key the user named; else the story you
    picked up in this conversation; else the key in the current git branch
    name (`orb-526-export-csv` is `ORB-526`); else ask. Read it with
-   `get_story_context` so you have its acceptance criteria. If Stride's tools
-   are missing or not authorized, ask the user to open Stride AI in Plugins (`/plugins` in Codex CLI, or Plugins in ChatGPT) and connect it when prompted. A browser window opens to sign in to Stride.
+   `get_story_context`, passing `include` as `["acceptance_criteria",
+   "tests", "comments"]`: that is all this check needs, and the text the
+   story was written from (`sourceDocument`) comes with the criteria. If
+   Stride's tools are missing or not authorized, ask the user to open Stride AI in Plugins (`/plugins` in Codex CLI, or Plugins in ChatGPT) and connect it when prompted. A browser window opens to sign in to Stride.
 2. **Check the work.** Run the repository's own tests and linters for the
    code you changed. If anything fails, report it and stop, unless the user
    tells you to go on.
 3. **Check every acceptance criterion** against the change, and list each as
    met, or not met with the reason.
+   - If the story has `sourceDocument`, check each rule it states for this
+     story as well, including the ones no criterion repeats, and its exact
+     values (numbers, names, messages, file names, codes). A rule of the
+     source the change does not meet is not met, whatever the criteria say.
+   - If the criteria differ from the list you briefed when you picked the
+     story up (one was added, removed or reworded), say which, and check
+     against the story as it stands now.
+   - If the story is labelled `needs-decision`, its open questions were
+     never answered: say so, and do not hand it over as finished.
 4. **Commit, if the user wants it.** If the changes are not committed yet,
    ask whether to commit them; if yes, commit on the story's branch with a
    message that starts with the key (`ORB-526: ...`). Push and open a pull
@@ -29,9 +40,14 @@ If the user named a story key in their message, that is the story.
    Stride, a branch or pull request whose name contains the key links to the
    story by itself.
 5. **Record it in Stride.**
-   - Every criterion met: call `update_story_status` with the key, status
-     `IN_REVIEW`, and a comment that says what changed, which tests you ran,
-     and the pull request URL if there is one.
+   - Every criterion and source rule met: call `update_story_status` with
+     the key, status `IN_REVIEW`, and a comment that says what changed, which
+     tests you ran, and the pull request URL if there is one. A person marks
+     it Done after review; do not move it to Done yourself unless the user
+     asks, and if Stride refuses the move, leave it in review.
+   - Record only test results you got from running the tests, and never
+     change a quality gate's rules to make it pass. If a gate fails, report
+     the gate and what it measured.
    - Some not met: leave the status as it is, add a comment to the story
      with `create_comment` (entity type `story`) saying what is done and what
      remains, and ask the user how to go on.

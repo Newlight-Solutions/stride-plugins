@@ -5,7 +5,7 @@
 export const PLUGIN = {
   name: 'stride',
   displayName: 'Stride',
-  version: '1.0.2',
+  version: '1.1.0',
   description:
     'Work your Stride backlog from your coding agent: pick up your next story with its acceptance criteria, designs and docs, and hand it back for review when it is done.',
   shortDescription: 'Your next Stride story, with its full spec, in your coding agent.',
@@ -86,7 +86,7 @@ export const AGENTS = {
  * are entered in OpenAI's dashboard.
  */
 export const OPENAI = {
-  version: '1.1.0',
+  version: '1.2.0',
   displayName: AGENTS.codex.displayName,
   shortDescription: 'Work your Stride backlog',
   longDescription: [
@@ -188,6 +188,6 @@ export const OPENAI = {
   },
   publication: {
     release_notes:
-      "First release in OpenAI's plugin directory: Stride's hosted MCP server, with OAuth sign-in and tools for stories, sprints, designs, documents, tests and defects, and the two Codex skills $stride:next and $stride:done.",
+      'Version 1.2: $stride:next reads the document a story was written from, follows it where a criterion disagrees, and stops on a story held for a decision. $stride:done checks each rule of that document as well as the acceptance criteria, says when the criteria changed since the story was picked up, and hands the story over for review.',
   },
 };

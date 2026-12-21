@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stride",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Work your Stride backlog from your coding agent: pick up your next story with its acceptance criteria, designs and docs, and hand it back for review when it is done.",
   "author": {
     "name": "Newlight Solutions",
@@ -110,7 +110,7 @@
         "commerce_description": "Stride AI does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release in OpenAI's plugin directory: Stride's hosted MCP server, with OAuth sign-in and tools for stories, sprints, designs, documents, tests and defects, and the two Codex skills $stride:next and $stride:done."
+        "release_notes": "Version 1.2: $stride:next reads the document a story was written from, follows it where a criterion disagrees, and stops on a story held for a decision. $stride:done checks each rule of that document as well as the acceptance criteria, says when the criteria changed since the story was picked up, and hands the story over for review."
       }
     }
   }
