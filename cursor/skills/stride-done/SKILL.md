@@ -12,47 +12,50 @@ your agent.
 
 If the user named a story key in their message, that is the story.
 
-1. **Find the story**: the ticket key the user named; else the story you
+1. **Find the story or stories**: the keys the user named; else what you
    picked up in this conversation; else the key in the current git branch
-   name (`orb-526-export-csv` is `ORB-526`); else ask. Read it with
-   `get_story_context`, passing `include` as `["acceptance_criteria",
-   "tests", "comments"]`: that is all this check needs, and the text the
-   story was written from (`sourceDocument`) comes with the criteria. If
-   Stride's tools are missing or not authorized, ask the user to open Customize → MCPs in Cursor, where Stride shows that it needs to sign in, and connect it again. A browser window opens to sign in to Stride.
-2. **Check the work.** Run the repository's own tests and linters for the
-   code you changed. If anything fails, report it and stop, unless the user
-   tells you to go on.
+   name (`orb-526-export-csv` is `ORB-526`); else ask. If you briefed it in
+   this conversation, use that brief and its `specVersion`: do not read the
+   story again. Otherwise read it once with `get_story_context`, passing
+   `include` as `["acceptance_criteria", "tests"]` (and the others in
+   `moreStoryIds`). If Stride's tools are missing or not authorized, ask the
+   user to open Customize → MCPs in Cursor, where Stride shows that it needs to sign in, and connect it again. A browser window opens to sign in to Stride.
+2. **Check the work, once.** Run the repository's own tests and linters for
+   the code you changed. If anything fails, report it and stop, unless the
+   user tells you to go on.
 3. **Check every acceptance criterion** against the change, and list each as
    met, or not met with the reason.
-   - If the story has `sourceDocument`, check each rule it states for this
-     story as well, including the ones no criterion repeats, and its exact
-     values (numbers, names, messages, file names, codes). A rule of the
-     source the change does not meet is not met, whatever the criteria say.
-   - If the criteria differ from the list you briefed when you picked the
-     story up (one was added, removed or reworded), say which, and check
-     against the story as it stands now.
-   - If the story is labelled `needs-decision`, its open questions were
-     never answered: say so, and do not hand it over as finished.
-4. **Commit, if the user wants it.** If the changes are not committed yet,
-   ask whether to commit them; if yes, commit on the story's branch with a
+   - With a `sourceDocument`, check each rule it states for the story as
+     well, `documentRules` included, and its exact values (numbers, names,
+     messages, file names, codes). A rule of the source the change does not
+     meet is not met, whatever the criteria say.
+   - A story labelled `needs-decision` was never settled: say so, and do
+     not hand it over as finished.
+4. **Commit, if the user wants it.** If the changes are not committed, ask
+   whether to commit them; if yes, commit on the story's branch with a
    message that starts with the key (`ORB-526: ...`). Push and open a pull
-   request only when the user asks for it. When GitHub is connected to
-   Stride, a branch or pull request whose name contains the key links to the
-   story by itself.
-5. **Record it in Stride.**
-   - Every criterion and source rule met: call `update_story_status` with
-     the key, status `IN_REVIEW`, and a comment that says what changed, which
-     tests you ran, and the pull request URL if there is one. A person marks
-     it Done after review; do not move it to Done yourself unless the user
-     asks, and if Stride refuses the move, leave it in review.
-   - Record only test results you got from running the tests, and never
-     change a quality gate's rules to make it pass. If a gate fails, report
-     the gate and what it measured.
-   - Some not met: leave the status as it is, add a comment to the story
-     with `create_comment` (entity type `story`) saying what is done and what
+   request only when the user asks. When GitHub is connected to Stride, a
+   branch or pull request whose name contains the key links to the story.
+5. **Record it in Stride, in one call.**
+   - Everything met: `update_story_status` with the key, status `IN_REVIEW`,
+     the `specVersion` you hold, and a comment that says what changed, which
+     tests you ran, and the pull request URL if there is one. For a set, the
+     other stories go in `more`, each with its own `specVersion` and comment.
+     A person marks it Done after review; do not move it to Done unless the
+     user asks, and if Stride refuses the move, leave it in review.
+   - If Stride answers that the story changed since you read it, nothing
+     was written: it returns what changed. Tell the user, check the work
+     against the story as it stands, and call again with the `specVersion`
+     it returned once that is met.
+   - Some not met: leave the status as it is, add a comment with
+     `create_comment` (entity type `story`) saying what is done and what
      remains, and ask the user how to go on.
-   If Stride reports a conflict because a person edited the story, read it
-   again with `get_story` and retry once. Never pass `force` without the
-   user's explicit approval.
-6. **Tell the user where the story stands**, with its key. To pick up the
+   - Record only test results you got from running the tests. They count
+     toward a quality gate after a person confirms them in Stride: say so.
+     Never change a gate, a test or a result to make a gate pass; if a gate
+     fails or is waiting for a person, report what it measured.
+   On a conflict because a person edited the story, read it again with
+   `get_story` and retry once. Never pass `force` without the user's
+   explicit approval.
+6. **Tell the user where each story stands**, with its key. To pick up the
    next one, they can run `/stride-next`.
