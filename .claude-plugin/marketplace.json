@@ -7,8 +7,14 @@
   "description": "Stride for Claude Code.",
   "plugins": [
     {
-      "name": "stride",
+      "name": "stride-ai",
       "source": "./claude-code",
+      "description": "Work your Stride backlog from your coding agent: pick up your next story with its acceptance criteria, designs and docs, and hand it back for review when it is done.",
+      "version": "1.2.0"
+    },
+    {
+      "name": "stride",
+      "source": "./claude-code-legacy",
       "description": "Work your Stride backlog from your coding agent: pick up your next story with its acceptance criteria, designs and docs, and hand it back for review when it is done.",
       "version": "1.2.0"
     }

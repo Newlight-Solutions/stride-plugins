@@ -24,8 +24,8 @@ Story the user named, if any: `$ARGUMENTS`
    - Nothing named: `next_task`. It returns the story a teammate staged for
      you or, failing that, the top unstarted story assigned to the user.
    - Nothing to work on: say so and stop. Suggest staging a story from its
-     "Hand to your agent" panel, or assigning one, and `/stride:next` again.
-   - Stride's tools missing or not authorized: ask the user to run `/mcp` in Claude Code, select the Stride server (`plugin:stride:stride`), and choose Authenticate (Re-authenticate if it was signed in before), which opens a browser window to sign in to Stride; in the Claude app, open Customize → Connectors and connect Stride instead.
+     "Hand to your agent" panel, or assigning one, and `/stride-ai:next` again.
+   - Stride's tools missing or not authorized: ask the user to run `/mcp` in Claude Code, select the Stride server (`plugin:stride-ai:stride`), and choose Authenticate (Re-authenticate if it was signed in before), which opens a browser window to sign in to Stride; in the Claude app, open Customize → Connectors and connect Stride instead.
 2. **Stop at a story held for a decision.** A story labelled
    `needs-decision` came from a document that contradicts itself or states
    nothing testable for part of it. Do not build it and do not pick an
@@ -43,7 +43,7 @@ Story the user named, if any: `$ARGUMENTS`
    every acceptance criterion numbered, any disagreement with the source,
    and what is linked that changes the work (designs, documents, open
    defects, decisions; the criteria of stories it depends on come with it).
-   Keep each story's `specVersion`: `/stride:done` hands it back with it.
+   Keep each story's `specVersion`: `/stride-ai:done` hands it back with it.
 5. **Start it in Stride.** For a story still to do, call
    `update_story_status` with the key and status `IN_PROGRESS` (for a set:
    the first key, and the others in `more`). Leave a story that is further
@@ -60,4 +60,4 @@ Story the user named, if any: `$ARGUMENTS`
    quality gate, delete or rewrite a test, or record a result you did not
    get from running the test. A result you record counts toward a gate only
    after a person confirms it in Stride: say that, and do not open a new run
-   to get around a failing one. When the work is done, suggest `/stride:done`.
+   to get around a failing one. When the work is done, suggest `/stride-ai:done`.

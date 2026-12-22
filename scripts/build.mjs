@@ -7,6 +7,7 @@
 //
 // Each agent reads its own format:
 //   claude-code/  Claude Code plugin: .claude-plugin/plugin.json, .mcp.json, skills/
+//   claude-code-legacy/  the same plugin under its first name, `stride`, for people who installed that
 //   codex/        Agent Plugins package with Codex settings: plugin.json, mcp.json, skills/
 //   cursor/       Cursor plugin: .cursor-plugin/plugin.json, mcp.json, skills/
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
@@ -38,7 +39,7 @@ const SKILLS = {
 function skillBody(skill, agent) {
   const template = readFileSync(join(ROOT, 'source', 'skills', `${skill}.md`), 'utf8');
   const argumentLine =
-    agent === 'claude-code'
+    CLAUDE_PACKAGES.includes(agent)
       ? 'Story the user named, if any: `$ARGUMENTS`'
       : 'If the user named a story key in their message, that is the story.';
   return template
@@ -56,15 +57,25 @@ function frontmatter(fields) {
 
 const REPO = PLUGIN.repository.replace('https://github.com/', '');
 
+/** The Claude Code packages: the current name first, then the first name, kept for those who installed it. */
+const CLAUDE_PACKAGES = ['claude-code', 'claude-code-legacy'];
+
+const claudeInstall = (name) => [
+  '```bash',
+  `claude plugin marketplace add ${REPO}`,
+  `claude plugin install ${name}@stride`,
+  '```',
+  '',
+  `Or, in a session on Claude Code 2.1.275 or later: \`/plugin install ${name} --marketplace ${REPO}\`.`,
+];
+
 /** How each package installs, as its README shows it (each agent's own documented commands). */
 const INSTALL = {
-  'claude-code': [
-    '```bash',
-    `claude plugin marketplace add ${REPO}`,
-    `claude plugin install ${PLUGIN.name}@${PLUGIN.name}`,
-    '```',
+  'claude-code': claudeInstall(AGENTS['claude-code'].name),
+  'claude-code-legacy': [
+    `This is the plugin under its first name, \`${AGENTS['claude-code-legacy'].name}\`. It stays up to date for people who installed it. For a new install, use \`${AGENTS['claude-code'].name}\`: the same plugin, with \`${AGENTS['claude-code'].invoke.next}\` and \`${AGENTS['claude-code'].invoke.done}\`.`,
     '',
-    `Or, in a session on Claude Code 2.1.275 or later: \`/plugin install ${PLUGIN.name} --marketplace ${REPO}\`.`,
+    ...claudeInstall(AGENTS['claude-code-legacy'].name),
   ],
   codex: [
     '```bash',
@@ -106,21 +117,20 @@ function packageReadme(agent) {
 }
 
 // ── Claude Code ────────────────────────────────────────────────────────────
-{
-  const dir = 'claude-code';
+for (const dir of CLAUDE_PACKAGES) {
   files.set(`${dir}/.claude-plugin/plugin.json`, json({
-    name: PLUGIN.name,
-    displayName: AGENTS['claude-code'].displayName ?? PLUGIN.displayName,
+    name: AGENTS[dir].name,
+    displayName: AGENTS[dir].displayName ?? PLUGIN.displayName,
     version: PLUGIN.version,
     description: PLUGIN.description,
     author: PLUGIN.author,
-    homepage: AGENTS['claude-code'].homepage,
+    homepage: AGENTS[dir].homepage,
     repository: PLUGIN.repository,
     license: PLUGIN.license,
     keywords: PLUGIN.keywords,
     // Read by Anthropic's plugin directory for the listing; Claude Code ignores them.
     icon: './assets/logo.png',
-    documentationUrl: AGENTS['claude-code'].homepage,
+    documentationUrl: AGENTS[dir].homepage,
     supportUrl: PLUGIN.supportUrl,
     privacyPolicyUrl: PLUGIN.privacyPolicyUrl,
     termsOfServiceUrl: PLUGIN.termsOfServiceUrl,
@@ -128,7 +138,7 @@ function packageReadme(agent) {
   files.set(`${dir}/assets/logo.png`, readFileSync(join(ROOT, 'assets', 'logo.png')));
   files.set(`${dir}/.mcp.json`, json({ mcpServers: { [MCP.serverName]: { type: 'http', url: MCP.url } } }));
   for (const [skill, meta] of Object.entries(SKILLS)) {
-    const name = AGENTS['claude-code'].skills[skill];
+    const name = AGENTS[dir].skills[skill];
     files.set(
       `${dir}/skills/${name}/SKILL.md`,
       frontmatter({
@@ -137,10 +147,10 @@ function packageReadme(agent) {
         'argument-hint': meta.argumentHint,
         // Both skills write to Stride and to the repository: run them only when asked.
         'disable-model-invocation': true,
-      }) + skillBody(skill, 'claude-code'),
+      }) + skillBody(skill, dir),
     );
   }
-  files.set(`${dir}/README.md`, packageReadme('claude-code'));
+  files.set(`${dir}/README.md`, packageReadme(dir));
 }
 
 // ── Codex (Agent Plugins with OpenAI settings) ─────────────────────────────
@@ -253,7 +263,12 @@ files.set('.claude-plugin/marketplace.json', json({
   name: 'stride',
   owner,
   description: 'Stride for Claude Code.',
-  plugins: [{ name: PLUGIN.name, source: './claude-code', description: PLUGIN.description, version: PLUGIN.version }],
+  plugins: CLAUDE_PACKAGES.map((dir) => ({
+    name: AGENTS[dir].name,
+    source: `./${dir}`,
+    description: PLUGIN.description,
+    version: PLUGIN.version,
+  })),
 }));
 files.set('.agents/plugins/marketplace.json', json({
   name: 'stride',
@@ -275,7 +290,7 @@ files.set('.cursor-plugin/marketplace.json', json({
 }));
 
 // ── Write or check ─────────────────────────────────────────────────────────
-const GENERATED_DIRS = ['claude-code', 'codex', 'cursor'];
+const GENERATED_DIRS = [...CLAUDE_PACKAGES, 'codex', 'cursor'];
 
 function listFiles(dir) {
   const out = [];

@@ -45,13 +45,28 @@ export const AGENTS = {
     label: 'Claude Code',
     homepage: 'https://www.stride.page/integrations/claude-code',
     // Anthropic's directory already lists a different "Stride" (a field-service
-    // connector), so this package's listing reads "Stride AI". Only the
-    // display name changes: `name` stays `stride`, and with it `/stride:next`.
+    // connector) and refuses a plugin named `stride`. This package is
+    // `stride-ai`, the name of Stride's own connector in that directory, so
+    // its commands are `/stride-ai:next` and `/stride-ai:done`.
+    name: 'stride-ai',
+    displayName: 'Stride AI',
+    skills: { next: 'next', done: 'done' },
+    invoke: { next: '/stride-ai:next', done: '/stride-ai:done' },
+    // The same package is what Anthropic's directory installs in the Claude
+    // apps (claude.ai, the desktop app, Cowork), which have no `/mcp`.
+    signIn:
+      'run `/mcp` in Claude Code, select the Stride server (`plugin:stride-ai:stride`), and choose Authenticate (Re-authenticate if it was signed in before), which opens a browser window to sign in to Stride; in the Claude app, open Customize → Connectors and connect Stride instead.',
+  },
+  // The plugin's first name. People who installed `stride@stride` keep
+  // `/stride:next` and keep getting updates from this package; nothing new is
+  // submitted or documented under it.
+  'claude-code-legacy': {
+    label: 'Claude Code',
+    homepage: 'https://www.stride.page/integrations/claude-code',
+    name: 'stride',
     displayName: 'Stride AI',
     skills: { next: 'next', done: 'done' },
     invoke: { next: '/stride:next', done: '/stride:done' },
-    // The same package is what Anthropic's directory installs in the Claude
-    // apps (claude.ai, the desktop app, Cowork), which have no `/mcp`.
     signIn:
       'run `/mcp` in Claude Code, select the Stride server (`plugin:stride:stride`), and choose Authenticate (Re-authenticate if it was signed in before), which opens a browser window to sign in to Stride; in the Claude app, open Customize → Connectors and connect Stride instead.',
   },
