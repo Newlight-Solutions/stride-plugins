@@ -21,7 +21,7 @@ Story the user named, if any: `$ARGUMENTS`
    story again. Otherwise read it once with `get_story_context`, passing
    `include` as `["acceptance_criteria", "tests"]` (and the others in
    `moreStoryIds`). If Stride's tools are missing or not authorized, ask the
-   user to run `/mcp` in Claude Code, select the Stride server (`plugin:stride-ai:stride`), and choose Authenticate (Re-authenticate if it was signed in before), which opens a browser window to sign in to Stride; in the Claude app, open Customize → Connectors and connect Stride instead.
+   user to run `/mcp` in Claude Code, select the Stride server (`plugin:stride-delivery:stride`), and choose Authenticate (Re-authenticate if it was signed in before), which opens a browser window to sign in to Stride; in the Claude app, open Customize → Connectors and connect Stride instead.
 2. **Check the work, once.** Run the repository's own tests and linters for
    the code you changed. If anything fails, report it and stop, unless the
    user tells you to go on.
@@ -60,4 +60,4 @@ Story the user named, if any: `$ARGUMENTS`
    `get_story` and retry once. Never pass `force` without the user's
    explicit approval.
 6. **Tell the user where each story stands**, with its key. To pick up the
-   next one, they can run `/stride-ai:next`.
+   next one, they can run `/stride-delivery:next`.

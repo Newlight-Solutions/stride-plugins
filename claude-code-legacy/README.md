@@ -16,7 +16,7 @@ It connects Claude Code to Stride's MCP server, `https://www.stride.page/api/mcp
 
 ## Install
 
-This is the plugin under its first name, `stride`. It stays up to date for people who installed it. For a new install, use `stride-ai`: the same plugin, with `/stride-ai:next` and `/stride-ai:done`.
+This is the plugin under its first name, `stride`. It stays up to date for people who installed it. For a new install, use `stride-delivery`: the same plugin, with `/stride-delivery:next` and `/stride-delivery:done`.
 
 ```bash
 claude plugin marketplace add Newlight-Solutions/stride-plugins

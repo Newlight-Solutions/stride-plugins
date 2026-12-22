@@ -45,17 +45,19 @@ export const AGENTS = {
     label: 'Claude Code',
     homepage: 'https://www.stride.page/integrations/claude-code',
     // Anthropic's directory already lists a different "Stride" (a field-service
-    // connector) and refuses a plugin named `stride`. This package is
-    // `stride-ai`, the name of Stride's own connector in that directory, so
-    // its commands are `/stride-ai:next` and `/stride-ai:done`.
-    name: 'stride-ai',
-    displayName: 'Stride AI',
+    // connector) and its name check refuses `stride`, `stride-ai` and
+    // `strideai` as too close to that listing and to "stripe", and the
+    // display name "Stride AI" for the same reason. `stride-delivery` with
+    // the display name "Stride Delivery" passes, so the commands are `/stride-delivery:next`
+    // and `/stride-delivery:done`.
+    name: 'stride-delivery',
+    displayName: 'Stride Delivery',
     skills: { next: 'next', done: 'done' },
-    invoke: { next: '/stride-ai:next', done: '/stride-ai:done' },
+    invoke: { next: '/stride-delivery:next', done: '/stride-delivery:done' },
     // The same package is what Anthropic's directory installs in the Claude
     // apps (claude.ai, the desktop app, Cowork), which have no `/mcp`.
     signIn:
-      'run `/mcp` in Claude Code, select the Stride server (`plugin:stride-ai:stride`), and choose Authenticate (Re-authenticate if it was signed in before), which opens a browser window to sign in to Stride; in the Claude app, open Customize → Connectors and connect Stride instead.',
+      'run `/mcp` in Claude Code, select the Stride server (`plugin:stride-delivery:stride`), and choose Authenticate (Re-authenticate if it was signed in before), which opens a browser window to sign in to Stride; in the Claude app, open Customize → Connectors and connect Stride instead.',
   },
   // The plugin's first name. People who installed `stride@stride` keep
   // `/stride:next` and keep getting updates from this package; nothing new is

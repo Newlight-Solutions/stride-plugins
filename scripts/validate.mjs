@@ -221,7 +221,7 @@ function checkOpenAIDirectory(where, pkg, manifest) {
 // ── Claude Code ────────────────────────────────────────────────────────────
 // Two packages: the current name, and the plugin's first name, kept so the
 // people who installed `stride@stride` keep their commands and their updates.
-for (const [pkg, expectedName] of [['claude-code', 'stride-ai'], ['claude-code-legacy', 'stride']]) {
+for (const [pkg, expectedName] of [['claude-code', 'stride-delivery'], ['claude-code-legacy', 'stride']]) {
   const manifest = readJson(`${pkg}/.claude-plugin/plugin.json`);
   if (manifest) {
     const where = `${pkg}/.claude-plugin/plugin.json`;
@@ -250,7 +250,7 @@ for (const [pkg, expectedName] of [['claude-code', 'stride-ai'], ['claude-code-l
   checkSkills(pkg, ['next', 'done'], { claude: true });
   for (const skill of ['next', 'done']) {
     const body = existsSync(join(ROOT, pkg, 'skills', skill, 'SKILL.md')) ? readFileSync(join(ROOT, pkg, 'skills', skill, 'SKILL.md'), 'utf8') : '';
-    const other = expectedName === 'stride' ? '/stride-ai:' : '/stride:';
+    const other = expectedName === 'stride' ? '/stride-delivery:' : '/stride:';
     if (body.includes(other)) fail(`${pkg}/skills/${skill}/SKILL.md`, `names ${other} commands, which belong to the other package`);
     if (!body.includes(`/${expectedName}:`)) fail(`${pkg}/skills/${skill}/SKILL.md`, `does not name its own /${expectedName}: commands`);
   }
@@ -264,7 +264,7 @@ for (const [pkg, expectedName] of [['claude-code', 'stride-ai'], ['claude-code-l
     if (typeof market.owner?.name !== 'string') fail(where, 'owner.name is required');
     if (!Array.isArray(market.plugins) || market.plugins.length === 0) fail(where, 'plugins must list the plugin');
     const listed = (market.plugins ?? []).map((p) => p.name).join(',');
-    if (listed !== 'stride-ai,stride') fail(where, `plugins must be stride-ai then stride (found ${listed})`);
+    if (listed !== 'stride-delivery,stride') fail(where, `plugins must be stride-delivery then stride (found ${listed})`);
     for (const entry of market.plugins ?? []) {
       if (typeof entry.source !== 'string' || !entry.source.startsWith('./') || !insideRoot(entry.source)) {
         fail(where, `plugin "${entry.name}" source must be a ./ path inside the repository`);

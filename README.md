@@ -5,15 +5,15 @@ Two commands do the loop:
 
 | | Claude Code | Codex | Cursor |
 |---|---|---|---|
-| Pick up your next story, with its full spec, and start it | `/stride-ai:next` | `$stride:next` | `/stride-next` |
-| Check it against its acceptance criteria and hand it back for review | `/stride-ai:done` | `$stride:done` | `/stride-done` |
+| Pick up your next story, with its full spec, and start it | `/stride-delivery:next` | `$stride:next` | `/stride-next` |
+| Check it against its acceptance criteria and hand it back for review | `/stride-delivery:done` | `$stride:done` | `/stride-done` |
 
 **Next** pulls the story a teammate staged for you with "Hand to your agent"
 or, when nothing is staged, the top story assigned to you that is still to do
 (the active sprint first, then by priority). You get its acceptance criteria,
 linked designs and documents, relations and open defects in one call. It moves
 the story to In Progress and sets up a branch named after its key. Name a key
-(`/stride-ai:next ORB-526`) to pick up a particular story.
+(`/stride-delivery:next ORB-526`) to pick up a particular story.
 
 **Done** runs your tests, checks every acceptance criterion against the
 change, and moves the story to In Review with a comment saying what changed.
@@ -32,20 +32,20 @@ labeled as your agent's.
 
 ```bash
 claude plugin marketplace add Newlight-Solutions/stride-plugins
-claude plugin install stride-ai@stride
+claude plugin install stride-delivery@stride
 ```
 
 Or, inside a session: `/plugin marketplace add Newlight-Solutions/stride-plugins`,
-then `/plugin install stride-ai@stride`.
+then `/plugin install stride-delivery@stride`.
 
-Then run `/mcp`, select **plugin:stride-ai:stride**, and choose **Authenticate**.
-Your browser opens to sign in to Stride. After that, run `/stride-ai:next`.
+Then run `/mcp`, select **plugin:stride-delivery:stride**, and choose **Authenticate**.
+Your browser opens to sign in to Stride. After that, run `/stride-delivery:next`.
 
 **Installed it as `stride`?** That was the plugin's first name. It still
 works and still gets updates, with `/stride:next` and `/stride:done`, so you
 do not need to do anything. To move to the new name, run
 `claude plugin uninstall stride@stride` and then
-`claude plugin install stride-ai@stride`.
+`claude plugin install stride-delivery@stride`.
 
 Prefer the server without the commands?
 
