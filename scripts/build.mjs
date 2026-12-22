@@ -71,7 +71,12 @@ const claudeInstall = (name) => [
 
 /** How each package installs, as its README shows it (each agent's own documented commands). */
 const INSTALL = {
-  'claude-code': claudeInstall(AGENTS['claude-code'].name),
+  // No commands here: this README ships inside the package Anthropic's
+  // directory scans, and its policy check refuses a version whose text holds
+  // install steps or shell commands. The repository README has them.
+  'claude-code': [
+    `In the Claude apps, add ${AGENTS['claude-code'].displayName} from the plugin directory. For Claude Code in a terminal, the steps are in the [repository README](${PLUGIN.repository}#claude-code).`,
+  ],
   'claude-code-legacy': [
     `This is the plugin under its first name, \`${AGENTS['claude-code-legacy'].name}\`. It stays up to date for people who installed it. For a new install, use \`${AGENTS['claude-code'].name}\`: the same plugin, with \`${AGENTS['claude-code'].invoke.next}\` and \`${AGENTS['claude-code'].invoke.done}\`.`,
     '',
@@ -106,7 +111,7 @@ function packageReadme(agent) {
     `- \`${a.invoke.done}\` runs your repository's own tests and linters and checks the work against the story's acceptance criteria. When every criterion is met, it moves the story to In Review with a comment saying what changed; otherwise it comments what remains. It commits only when you say so, and pushes or opens a pull request only when you ask.`,
     `- Both run only when you invoke them. The plugin has no hooks and no scripts of its own. Apart from Stride's server, the only place either sends anything is your repository's own git remote, when you ask \`${a.invoke.done}\` to push the branch or open a pull request.`,
     '',
-    '## Install',
+    agent === 'claude-code' ? '## Getting it' : '## Install',
     '',
     ...INSTALL[agent],
     '',

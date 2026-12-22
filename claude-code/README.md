@@ -14,13 +14,8 @@ It connects Claude Code to Stride's MCP server, `https://www.stride.page/api/mcp
 - `/stride-delivery:done` runs your repository's own tests and linters and checks the work against the story's acceptance criteria. When every criterion is met, it moves the story to In Review with a comment saying what changed; otherwise it comments what remains. It commits only when you say so, and pushes or opens a pull request only when you ask.
 - Both run only when you invoke them. The plugin has no hooks and no scripts of its own. Apart from Stride's server, the only place either sends anything is your repository's own git remote, when you ask `/stride-delivery:done` to push the branch or open a pull request.
 
-## Install
+## Getting it
 
-```bash
-claude plugin marketplace add Newlight-Solutions/stride-plugins
-claude plugin install stride-delivery@stride
-```
-
-Or, in a session on Claude Code 2.1.275 or later: `/plugin install stride-delivery --marketplace Newlight-Solutions/stride-plugins`.
+In the Claude apps, add Stride Delivery from the plugin directory. For Claude Code in a terminal, the steps are in the [repository README](https://github.com/Newlight-Solutions/stride-plugins#claude-code).
 
 Signing in and the rest of the setup: the [repository README](https://github.com/Newlight-Solutions/stride-plugins#readme) and https://www.stride.page/integrations/claude-code.
