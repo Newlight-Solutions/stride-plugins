@@ -2,11 +2,11 @@
   "name": "stride",
   "owner": {
     "name": "Newlight Solutions",
-    "email": "info@newlightai.com"
+    "email": "info@stride.page"
   },
   "metadata": {
     "description": "Stride for Cursor.",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {

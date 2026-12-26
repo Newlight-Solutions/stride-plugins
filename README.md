@@ -114,5 +114,5 @@ it as `Authorization: Bearer <key>`. Setup for each agent:
 - `npm run check` rebuilds nothing; it fails if a package has drifted from
   `source/` or breaks a rule its agent documents. CI runs it on every push.
 
-Questions or problems: [info@newlightai.com](mailto:info@newlightai.com).
+Questions or problems: [info@stride.page](mailto:info@stride.page).
 Licensed under the [MIT License](./LICENSE).

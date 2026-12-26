@@ -5,11 +5,11 @@
 export const PLUGIN = {
   name: 'stride',
   displayName: 'Stride',
-  version: '1.2.0',
+  version: '1.2.1',
   description:
     'Work your Stride backlog from your coding agent: pick up your next story with its acceptance criteria, designs and docs, and hand it back for review when it is done.',
   shortDescription: 'Your next Stride story, with its full spec, in your coding agent.',
-  author: { name: 'Newlight Solutions', email: 'info@newlightai.com', url: 'https://www.stride.page' },
+  author: { name: 'Newlight Solutions', email: 'info@stride.page', url: 'https://www.stride.page' },
   homepage: 'https://www.stride.page/integrations/claude-code',
   repository: 'https://github.com/Newlight-Solutions/stride-plugins',
   license: 'MIT',
@@ -112,7 +112,7 @@ export const AGENTS = {
  * are entered in OpenAI's dashboard.
  */
 export const OPENAI = {
-  version: '1.3.0',
+  version: '1.3.1',
   displayName: AGENTS.codex.displayName,
   shortDescription: 'Work your Stride backlog',
   longDescription: [
